@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономическое сопровождение города</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #8B0000;
+            --primary-main: #C62828;
+            --primary-light: #EF5350;
+            --accent: #D32F2F;
+            --accent-light: #FF5252;
+            --gray-50: #FFFFFF;
+            --gray-100: #F5F5F5;
+            --gray-200: #EEEEEE;
+            --gray-700: #616161;
+            --gray-900: #212121;
+            --shadow: 0 4px 6px -1px rgba(139, 0, 0, 0.1), 0 2px 4px -1px rgba(198, 40, 40, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(139, 0, 0, 0.1), 0 4px 6px -2px rgba(198, 40, 40, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Modern Gradient Header */
+        .main-header {
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 50%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateX(-100%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% { transform: translateX(100%); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        /* Skill Cards */
+        .skill-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            border-top: 4px solid var(--accent);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-content li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(239, 83, 80, 0.1);
+            position: relative;
+            padding-left: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .card-content li:hover {
+            background-color: rgba(239, 83, 80, 0.05);
+            padding-left: 2rem;
+        }
+
+        .card-content li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Tag Grid */
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: linear-gradient(to right, var(--primary-main), var(--accent));
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(198, 40, 40, 0.2);
+            background: linear-gradient(to right, var(--accent), var(--primary-light));
+        }
+
+        /* Case Blocks */
+        .case-block {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFEBEE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .case-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .case-title i {
+            color: var(--accent);
+        }
+
+        /* Links */
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-main);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background-color: rgba(198, 40, 40, 0.08);
+            border-radius: 6px;
+            margin: 0.25rem 0;
+            transition: var(--transition);
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .file-link:hover {
+            background-color: rgba(198, 40, 40, 0.15);
+            color: var(--primary-dark);
+            transform: translateX(5px);
+        }
+
+        .file-link i {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Action Box */
+        .action-box {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-top: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-20px) translateX(-20px); }
+        }
+
+        .action-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-box p {
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: white;
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-button:hover {
+            background: transparent;
+            border-color: white;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .two-columns {
+                gap: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .main-header {
+                padding: 3rem 1rem;
+            }
+            
+            .case-block, .skill-card {
+                padding: 1.5rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-button {
+                padding: 0.875rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .action-box {
+                padding: 1.5rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="main-title">Экономическое сопровождение города</h1>
+            <p class="header-subtitle">Комплексный подход к финансовому управлению, аналитике и автоматизации для устойчивого развития городской экономики</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Two Column Section: Products & Processes -->
+        <section class="section">
+            <div class="two-columns">
+                <!-- Products Column -->
+                <div>
+                    <h2 class="section-title"><i class="fas fa-box-open"></i> ПРОДУКТЫ</h2>
+                    <div class="skill-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="card-title">Финансовые отчёты и аналитика</h3>
+                        <div class="card-content">
+                            <ul>
+                                <li>
+                                    <a href="https://docs.google.com/spreadsheets/d/17mZE2nsSZocHAhTATGnWIaFTRSH8FnxTPcalnoG9Rkw/edit?gid=1193228409#gid=1193228409" target="_blank" class="file-link">
+                                        <span>Финансовый результат города</span>
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </li>
+                                <li>Финансовые результаты по дополнительным офисам</li>
+                                <li>
+                                    <a href="https://docs.google.com/spreadsheets/d/1xmcogWNK3C8aJPkJDC-y7k8HzH7EMC5g_HUxtRle4YA/edit?gid=0#gid=0" target="_blank" class="file-link">
+                                        <span>Финансовый результат направлений бизнеса</span>
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </li>
+                                <li>Финансовый результат проекта</li>
+                                <li>Отчет о движении денежных средств</li>
+                                <li>Управленческий баланс</li>
+                                <li>Отчет о финансировании, взносах и задолженности учредителей, начислении и выплате дивидендов</li>
+                                <li>Отчет по заработной плате</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processes Column -->
+                <div>
+                    <h2 class="section-title"><i class="fas fa-cogs"></i> ПРОЦЕССЫ</h2>
+                    <div class="skill-card">
+                        <div class="card-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="card-title">Бизнес-процессы и автоматизация</h3>
+                        <div class="card-content">
+                            <ul>
+                                <li>Анализ финансового результата, ОДДС и Управленческого баланса - встреча с директором или письмо в чат по итогу</li>
+                                <li>Подготовка и проведение собраний учредителей</li>
+                                <li>Автоматизация сбора, хранения и предоставления информации с помощью скриптов, база данных, формул и доработки программного обеспечения</li>
+                                <li>Согласование счетов в 1С</li>
+                                <li>Анализ уровня цен на оргтехнику - предложение иных поставщиков при необходимости</li>
+                                <li>Проведение закупочных процедур</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="case-block">
+                <h3 class="case-title"><i class="fas fa-toolbox"></i> Технологический стек</h3>
+                <p>Современные инструменты для эффективного экономического сопровождения:</p>
+                <div class="tags-grid">
+                    <span class="tag">Google Таблицы</span>
+                    <span class="tag">1С:Предприятие</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL базы данных</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">API-интеграции</span>
+                    <span class="tag">Автоматизация отчётов</span>
+                    <span class="tag">Дашборды</span>
+                    <span class="tag">Аналитика данных</span>
+                    <span class="tag">Облачные решения</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div>Сокращение времени на формирование отчётов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div>Доступ к актуальным данным</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div>Автоматизированных процессов</div>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <section class="section">
+            <div class="case-block">
+                <h3 class="case-title"><i class="fas fa-file-invoice-dollar"></i> Стоимость услуг</h3>
+                <p>Актуальные тарифы и условия предоставления услуг экономического сопровождения:</p>
+                
+                <div style="margin: 1.5rem 0;">
+                    <a href="https://ecosystem.etagi.com/task/4158723" target="_blank" class="file-link" style="background-color: rgba(211, 47, 47, 0.1); color: var(--primary-dark); font-size: 1.1rem; padding: 1rem 1.5rem;">
+                        <span>Прайс актуальный - переход к документу</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="tags-grid" style="margin-top: 1.5rem;">
+                    <span class="tag">Прозрачное ценообразование</span>
+                    <span class="tag">Индивидуальный расчёт</span>
+                    <span class="tag">Гибкие тарифы</span>
+                    <span class="tag">Помесячная оплата</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <div class="action-box">
+            <h3 class="action-title">Нужна консультация по экономическому сопровождению?</h3>
+            <p>Подробности по услуге можно уточнить в чате с экономистом города. Получите индивидуальный расчёт и демонстрацию возможностей сервиса.</p>
+            
+            <!-- Telegram link -->
+            <a href="https://t.me/lenaelena5" target="_blank" class="action-button">
+                <i class="fab fa-telegram"></i> Написать в чат с экономистом
+            </a>
+            
+            <p style="margin-top: 1.5rem; opacity: 0.9; font-size: 0.95rem; position: relative; z-index: 1;">
+                <i class="fas fa-clock"></i> Ответ в течение 1 рабочего дня &nbsp;&nbsp;|&nbsp;&nbsp;
+                <i class="fas fa-user-check"></i> Консультация бесплатно
+            </p>
+        </div>
+    </main>
+
+    <footer class="container footer-note">
+        <p>© 2023 Экономическое сопровождение города. Все права защищены.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--primary-main);">
+            <i class="fas fa-phone-alt"></i> Контакт для связи: Telegram @lenaelena5
+        </p>
+    </footer>
+
+    <script>
+        // Анимация карточек при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация карточек
+            const cards = document.querySelectorAll('.skill-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+            
+            // Анимация статистики
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const finalValue = stat.textContent;
+                stat.textContent = '0';
+                
+                setTimeout(() => {
+                    let current = 0;
+                    const increment = parseInt(finalValue) / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= parseInt(finalValue)) {
+                            stat.textContent = finalValue;
+                            clearInterval(timer);
+                        } else {
+                            stat.textContent = Math.floor(current) + (finalValue.includes('%') ? '%' : '');
+                        }
+                    }, 30);
+                }, 800);
+            });
+            
+            // Интерактивные теги
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.05)';
+                });
+                
+                tag.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Плавное открытие ссылок
+            const fileLinks = document.querySelectorAll('.file-link');
+            fileLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                    }
+                    
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Telegram button animation
+            const telegramBtn = document.querySelector('.action-button');
+            telegramBtn.addEventListener('mouseenter', function() {
+                this.querySelector('i').style.transform = 'rotate(15deg) scale(1.2)';
+            });
+            
+            telegramBtn.addEventListener('mouseleave', function() {
+                this.querySelector('i').style.transform = 'rotate(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
